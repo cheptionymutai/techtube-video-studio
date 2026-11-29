@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script src="/consent.js"></script>
     <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -8,309 +9,332 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-T64VLRJQ');</script>
 <!-- End Google Tag Manager -->
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6H1LBSFT6R"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-6H1LBSFT6R');
-</script>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Company Profile | Techtube Video Studio Ltd</title>
     <meta name="robots" content="noindex, nofollow">
-    
+    <title>Company Profile | Techtube Video Studio Ltd</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'brand-dark': '#031F14',
-                        'brand-primary': '#18795B',
-                        'brand-accent': '#8fcdb5',
-                        'brand-light': '#e8e9e2',
-                    }
-                }
-            }
-        }
+        tailwind.config = { theme: { extend: { colors: { 'brand-dark': '#031F14', 'brand-primary': '#18795B', 'brand-accent': '#8fcdb5', 'brand-light': '#e8e9e2' } } } }
     </script>
-    
     <style>
-        /* WEB DISPLAY STYLES */
-        body { background-color: #f0f1f3; min-height: 100vh; display: flex; flex-direction: column; }
-        .content-container { background-color: white; flex-grow: 1; display: flex; flex-direction: column; }
-
-        /* PRINT OPTIMIZATION */
-        @media print {
-            @page {
-                margin: 1.5cm;
-                size: A4;
-            }
-            body { background-color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .print-hidden { display: none !important; }
-            .content-container { box-shadow: none !important; border: none !important; margin: 0 !important; width: 100% !important; max-width: none !important; }
-            
-            /* Prevent sections and table rows from breaking across pages */
-            section, tr, .no-break { 
-                break-inside: avoid; 
-                page-break-inside: avoid; 
-            }
-            
-            /* Ensure the footer stays at the very bottom of the last page */
-            footer {
-                margin-top: auto !important;
-                padding-top: 3rem !important;
-            }
-
-            /* Make links look like plain text but keep them recognizable */
-            a { text-decoration: none !important; color: #031F14 !important; }
-        }
-
-        /* Custom scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #e8e9e2; }
         ::-webkit-scrollbar-thumb { background: #18795B; border-radius: 4px; }
+
+        /* ---------- the document itself: plain CSS so screen and PDF match ---------- */
+        :root { --dark:#031F14; --primary:#18795B; --accent:#8fcdb5; --light:#e8e9e2; }
+        .sheet { background:#fff; max-width:210mm; margin:0 auto; border-radius:14px; overflow:hidden; color:#1c2e26;
+                 font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:13px; line-height:1.55;
+                 box-shadow:0 20px 60px -10px rgba(3,31,20,.35); }
+        .sheet a { color:var(--primary); text-decoration:underline; text-underline-offset:2px; word-break:break-word; }
+        .doc-band { background:var(--dark); padding:16px 28px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+        .doc-band img { height:38px; display:block; }
+        .doc-label { font-size:10px; letter-spacing:.35em; text-transform:uppercase; color:var(--accent); font-weight:800; }
+        .doc-body { padding:26px 28px 22px; }
+        .doc-title { font-size:27px; font-weight:900; letter-spacing:-.01em; margin:0; color:var(--dark); line-height:1.15; }
+        .doc-tagline { color:var(--primary); font-weight:700; margin:6px 0 0; font-size:14px; }
+        .facts { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:18px 0 6px; }
+        .fact { background:#eef3ef; border-radius:10px; padding:10px 12px; }
+        .fact b { display:block; font-size:18px; font-weight:900; color:var(--primary); line-height:1.2; }
+        .fact span { font-size:9.5px; text-transform:uppercase; letter-spacing:.1em; font-weight:700; color:#5b6b63; }
+        .footnote { font-size:10px; color:#6b7a72; margin:6px 0 0; }
+        .doc-h2 { font-size:11px; letter-spacing:.3em; text-transform:uppercase; font-weight:900; color:var(--primary);
+                  margin:22px 0 10px; padding-bottom:6px; border-bottom:2px solid var(--light); }
+        .cols2 { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+        .kv { display:grid; grid-template-columns:100px 1fr; gap:6px 10px; margin:0; font-size:12.5px; }
+        .kv dt { color:#6b7a72; font-weight:700; text-transform:uppercase; font-size:9.5px; letter-spacing:.1em; padding-top:3px; }
+        .kv dd { margin:0; font-weight:600; word-break:break-word; }
+        .doc-p { margin:0 0 8px; }
+        .mvv { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:10px; }
+        .mvv div { background:#eef3ef; border-radius:10px; padding:10px 12px; }
+        .mvv h4 { margin:0 0 3px; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--primary); font-weight:900; }
+        .mvv p { margin:0; font-size:12px; }
+        .cards-row { display:flex; gap:10px; margin-bottom:10px; break-inside:avoid; page-break-inside:avoid; }
+        .card { flex:1 1 0; min-width:0; border:1px solid #d9ded9; border-radius:10px; padding:11px 14px; }
+        .card h4 { margin:0 0 4px; font-size:12px; font-weight:900; color:var(--dark); text-transform:uppercase; letter-spacing:.04em; }
+        .card p { margin:0; font-size:12px; }
+        .card.featured { background:var(--dark); border-color:var(--dark); }
+        .card.featured h4 { color:var(--accent); }
+        .card.featured p { color:#e8e9e2; }
+        .portfolio-wrap { overflow-x:auto; }
+        table.portfolio { width:100%; border-collapse:collapse; font-size:11.5px; }
+        table.portfolio th { background:var(--primary); color:#fff; text-align:left; padding:7px 9px; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; }
+        table.portfolio td { padding:8px 9px; border-bottom:1px solid #e3e7e3; vertical-align:top; }
+        table.portfolio td.client { font-weight:800; color:var(--dark); white-space:nowrap; }
+        table.portfolio td.client small { display:block; font-weight:600; color:#6b7a72; }
+        table.portfolio td.value { white-space:nowrap; font-weight:700; }
+        .pill { display:inline-block; background:var(--accent); color:var(--dark); font-size:8.5px; font-weight:800; padding:1px 7px; border-radius:99px; letter-spacing:.08em; text-transform:uppercase; margin-left:6px; vertical-align:middle; }
+        .dist { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+        .dist div { border:1px solid #d9ded9; border-radius:10px; padding:9px 12px; }
+        .dist b { display:block; font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--primary); }
+        .dist span { font-size:12px; font-weight:600; }
+        .refs { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+        .ref { border-left:3px solid var(--accent); padding:2px 0 2px 11px; font-size:12px; }
+        .ref b { display:block; font-size:13px; color:var(--dark); }
+        .ref em { display:block; font-style:normal; color:#6b7a72; font-weight:600; margin-bottom:2px; }
+        .ref-note { display:block; font-size:11px; color:#6b7a72; margin-top:2px; }
+        .doc-foot { background:var(--light); padding:12px 28px; font-size:10.5px; color:#5b6b63; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+        .avoid-break { break-inside:avoid; page-break-inside:avoid; }
+
+        @media (max-width:640px) {
+            .doc-body { padding:20px 18px 18px; } .doc-band, .doc-foot { padding-left:18px; padding-right:18px; }
+            .facts, .dist { grid-template-columns:1fr 1fr; }
+            .cols2, .refs, .mvv { grid-template-columns:1fr; }
+            .cards-row { flex-direction:column; }
+            .kv { grid-template-columns:86px 1fr; }
+        }
+
+        /* ---------- print / Save as PDF ---------- */
+        @page { size: A4; margin: 10mm; }
+        @media print {
+            html, body { background:#fff !important; }
+            * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+            .no-print, #tt-consent { display:none !important; }
+            .page-wrap { padding:0 !important; margin:0 !important; }
+            .sheet { box-shadow:none !important; border-radius:0 !important; max-width:none !important; font-size:12px; }
+            .doc-body { padding:18px 20px 12px; } .doc-band, .doc-foot { padding-left:20px; padding-right:20px; }
+            .doc-h2 { margin:16px 0 8px; }
+            .avoid-break, .card, .ref, table.portfolio tr, .fact, .mvv div, .dist div { break-inside:avoid; page-break-inside:avoid; }
+        }
     </style>
 </head>
-<body class="text-brand-dark antialiased font-sans">
-<!-- Google Tag Manager (noscript) -->
+<body class="bg-brand-light text-brand-dark font-sans antialiased">
+    <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T64VLRJQ"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-    <!-- Floating Action Header (Hidden on Print) -->
-    <div class="fixed top-0 left-0 right-0 z-50 bg-brand-dark/95 backdrop-blur-md p-4 flex justify-center items-center gap-6 print-hidden border-b border-brand-primary">
-        <p class="text-brand-light text-xs hidden sm:block italic">Open this page in Chrome or Edge to save as a high-quality PDF.</p>
-        <button onclick="window.print()" class="px-10 py-3 bg-brand-accent text-brand-dark font-black rounded-full shadow-2xl hover:bg-white transition-all transform hover:scale-105 active:scale-95">
-            DOWNLOAD / PRINT PDF
-        </button>
-    </div>
 
-    <!-- Main Content Wrapper -->
-    <div class="content-container max-w-5xl mx-auto my-0 md:my-10 pt-28 md:pt-16 pb-12 px-8 md:px-20 shadow-2xl relative">
-        
-        <!-- LOGO (Top Right) -->
-        <div class="absolute top-10 right-10 md:top-16 md:right-20 text-right">
-            <img src="/techtube-logo.jpg" alt="Techtube Logo" class="h-20 md:h-28 inline-block" onerror="this.src='https://placehold.co/250x100/031F14/8fcdb5?text=Techtube';">
+    <!-- ================================================================
+         REUSABLE HEADER (screen only, hidden when printing)
+    ================================================================= -->
+    <div class="no-print">
+    <header class="fixed top-0 left-0 right-0 z-50 bg-brand-dark/95 backdrop-blur-md border-b border-brand-primary/20">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="/index.html" class="flex items-center gap-2 group">
+                <img class="h-10 md:h-12" src="/techtube-logo.jpg" alt="Techtube Logo">
+            </a>
+            <nav class="hidden md:flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest">
+                <a href="/portfolio.html" data-active="false" class="nav-link px-4 py-2 rounded-full text-brand-light/70 hover:text-white hover:bg-white/5 transition-all">Case Studies</a>
+                <a href="https://techtubestudio.com/blog/" data-active="false" class="nav-link px-4 py-2 rounded-full text-brand-light/70 hover:text-white hover:bg-white/5 transition-all">Blog</a>
+                <a href="/about.html" data-active="false" class="nav-link px-4 py-2 rounded-full text-brand-light/70 hover:text-white hover:bg-white/5 transition-all">About</a>
+                <a href="/contact.html" class="ml-2 px-5 py-2.5 rounded-full bg-brand-accent text-brand-dark hover:bg-white transition-all">Contact</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-brand-light p-2 -mr-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7" /></svg>
+            </button>
         </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-t border-brand-primary/20 absolute top-20 left-0 w-full flex flex-col p-6 gap-1 text-center font-bold text-sm uppercase tracking-widest">
+            <a href="/portfolio.html" class="py-3 rounded-xl text-brand-light hover:bg-white/5 transition-all">Case Studies</a>
+            <a href="https://techtubestudio.com/blog/" class="py-3 rounded-xl text-brand-light hover:bg-white/5 transition-all">Blog</a>
+            <a href="/about.html" class="py-3 rounded-xl text-brand-light hover:bg-white/5 transition-all">About</a>
+            <a href="/contact.html" class="mt-2 py-3 rounded-xl bg-brand-accent text-brand-dark">Contact</a>
+        </div>
+    </header>
+    <script>
+    const norm = p => p.replace(/\.html$/,'').replace(/\/$/,'') || '/';
+    document.querySelectorAll('.nav-link').forEach(a => {
+      if (norm(new URL(a.href).pathname) === norm(location.pathname)) {
+        a.classList.remove('text-brand-light/70');
+        a.classList.add('text-brand-accent','bg-white/5');
+      }
+    });
+    </script>
+    <!-- ============================================================= END REUSABLE HEADER ============================================================= -->
 
-        <!-- MAIN HEADER -->
-        <header class="pt-8 pb-12 border-b-4 border-brand-primary/10">
-            <h1 class="text-5xl md:text-6xl font-black text-brand-dark leading-none uppercase tracking-tighter">Techtube Video<br>Studio Ltd</h1>
-            <div class="mt-6 flex items-center gap-4">
-                <span class="h-1.5 w-24 bg-brand-primary rounded-full"></span>
-                <h2 class="text-xl font-bold tracking-[0.3em] text-brand-primary uppercase">Company Profile</h2>
-            </div>
-        </header>
-
-        <!-- SECTION: COMPANY PARTICULARS -->
-        <section class="mt-16 mb-20 grid md:grid-cols-2 gap-12">
-            <div class="space-y-6">
-                <h3 class="text-sm font-black text-brand-primary uppercase tracking-widest border-b border-brand-light pb-2">Business Particulars</h3>
-                <div class="grid grid-cols-2 gap-y-4 text-xs">
-                    <p class="font-bold text-gray-400 uppercase">Legal Status</p><p class="font-semibold text-brand-dark">Private Limited Company</p>
-                    <p class="font-bold text-gray-400 uppercase">Reg. Number</p><p class="font-semibold text-brand-dark">PVT-PJUYP2VV</p>
-                    <p class="font-bold text-gray-400 uppercase">Tax PIN</p><p class="font-semibold text-brand-dark">P052252154V</p>
-                    <p class="font-bold text-gray-400 uppercase">Director</p><p class="font-semibold text-brand-dark">Gilbert Mutai</p>
-                </div>
-            </div>
-            <div class="space-y-6 bg-brand-light/20 p-8 rounded-2xl border-l-8 border-brand-primary">
-                <h3 class="text-sm font-black text-brand-primary uppercase tracking-widest">Contact Information</h3>
-                <div class="space-y-3 text-xs">
-                    <p class="flex items-center gap-3"><strong class="w-12 text-gray-400 uppercase">Web</strong> www.techtubestudio.com</p>
-                    <p class="flex items-center gap-3"><strong class="w-12 text-gray-400 uppercase">Email</strong> sales@techtubestudio.com</p>
-                    <p class="flex items-center gap-3"><strong class="w-12 text-gray-400 uppercase">Phone</strong> +254 701 938 336 | +254 712 828 453</p>
-                    <p class="flex items-center gap-3 italic"><strong class="w-12 text-gray-400 uppercase not-italic">Office</strong> Denlink House, Nairobi Kenya.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION: ABOUT / MISSION / VISION / VALUES -->
-        <section class="mb-20">
-            <h3 class="text-2xl font-black mb-8 text-brand-dark flex items-center gap-4">
-                <span class="w-3 h-10 bg-brand-primary rounded-sm"></span> THE AGENCY
-            </h3>
-            <p class="text-xl text-gray-700 leading-relaxed mb-12">
-                Established in 2013, Techtube Video Studio Ltd is a specialized media powerhouse merging **AI Video Strategy** with **Expert Human Execution**. We streamline high-quality video production to help organizations scale their communication impact with precision and speed.
-            </p>
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="p-8 bg-brand-light/30 rounded-xl border-t-4 border-brand-primary">
-                    <h4 class="font-black text-brand-primary mb-3 uppercase text-[10px] tracking-widest">Our Mission</h4>
-                    <p class="text-xs leading-relaxed text-brand-dark">To simplify and automate the delivery of high-end media services through relentless innovation.</p>
-                </div>
-                <div class="p-8 bg-brand-light/30 rounded-xl border-t-4 border-brand-primary">
-                    <h4 class="font-black text-brand-primary mb-3 uppercase text-[10px] tracking-widest">Our Vision</h4>
-                    <p class="text-xs leading-relaxed text-brand-dark">To be the global benchmark for scalable, AI-driven digital media services, defined by quality and storytelling.</p>
-                </div>
-                <div class="p-8 bg-brand-light/30 rounded-xl border-t-4 border-brand-accent">
-                    <h4 class="font-black text-brand-primary mb-3 uppercase text-[10px] tracking-widest">Our Values</h4>
-                    <p class="text-xs font-bold leading-loose text-brand-dark">CREATIVITY.<br>INNOVATION.<br>RESULTS-DRIVEN.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Page Break for Clean PDF -->
-        <div class="page-break"></div>
-
-        <!-- SECTION: PROJECT PORTFOLIO (High Detail) -->
-        <section class="mt-16 mb-20">
-            <h3 class="text-2xl font-black mb-10 text-brand-dark uppercase tracking-tight">Project Portfolio</h3>
-            <div class="overflow-hidden rounded-2xl border border-brand-light shadow-sm">
-                <table class="min-w-full text-xs text-left">
-                    <thead class="bg-brand-dark text-brand-accent uppercase tracking-widest">
-                        <tr>
-                            <th class="px-5 py-5 font-bold">Client & Period</th>
-                            <th class="px-5 py-5 font-bold">Scope of Work</th>
-                            <th class="px-5 py-5 font-bold">Contract Value</th>
-                            <th class="px-5 py-5 font-bold">Digital Proof</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-brand-light">
-                        <!-- FYI Docs -->
-                        <tr class="hover:bg-brand-light/20 transition-colors">
-                            <td class="px-5 py-6">
-                                <p class="font-black text-brand-primary text-sm">FYI Docs</p>
-                                <p class="text-[10px] text-gray-400">2019 - 2023</p>
-                            </td>
-                            <td class="px-5 py-6 text-gray-600 font-medium">Video Production Consultancy & SaaS Technical Tutorials</td>
-                            <td class="px-5 py-6 font-black text-brand-dark">Ksh 1.8 Million</td>
-                            <td class="px-5 py-6">
-                                <a href="https://vimeo.com/780985811" target="_blank" class="text-brand-primary font-bold underline">vimeo.com/780985811</a>
-                            </td>
-                        </tr>
-                        <!-- OXFAM -->
-                        <tr class="bg-brand-light/10 hover:bg-brand-light/20 transition-colors">
-                            <td class="px-5 py-6">
-                                <p class="font-black text-brand-primary text-sm">OXFAM Kenya</p>
-                                <p class="text-[10px] text-gray-400">2023</p>
-                            </td>
-                            <td class="px-5 py-6 text-gray-600 font-medium">Impact Documentary Production & We-Care Project Case Studies</td>
-                            <td class="px-5 py-6 font-black text-brand-dark">Ksh 880,000</td>
-                            <td class="px-5 py-6">
-                                <a href="https://youtu.be/OxSVrQlermk" target="_blank" class="text-brand-primary font-bold underline">youtu.be/OxSVrQlermk</a>
-                            </td>
-                        </tr>
-                        <!-- Howtech -->
-                        <tr class="hover:bg-brand-light/20 transition-colors">
-                            <td class="px-5 py-6">
-                                <p class="font-black text-brand-primary text-sm">Howtech.tv (Greece)</p>
-                                <p class="text-[10px] text-gray-400">2015</p>
-                            </td>
-                            <td class="px-5 py-6 text-gray-600 font-medium">Scale Production of 1,000 Professional Video Tutorials</td>
-                            <td class="px-5 py-6 font-black text-brand-dark">Ksh 1.1 Million</td>
-                            <td class="px-5 py-6 text-gray-300 italic">Restricted Link</td>
-                        </tr>
-                        <!-- Lego -->
-                        <tr class="bg-brand-light/10 hover:bg-brand-light/20 transition-colors">
-                            <td class="px-5 py-6">
-                                <p class="font-black text-brand-primary text-sm">Lego Foundation</p>
-                                <p class="text-[10px] text-gray-400">2018 - 2019</p>
-                            </td>
-                            <td class="px-5 py-6 text-gray-600 font-medium">Documenting 'Learning through Play' Project Implementation</td>
-                            <td class="px-5 py-6 font-black text-brand-dark">Ksh 509,000</td>
-                            <td class="px-5 py-6">
-                                <a href="https://youtu.be/BU0BP-WLHcs" target="_blank" class="text-brand-primary font-bold underline">youtu.be/BU0BP-WLHcs</a>
-                            </td>
-                        </tr>
-                        <!-- AATF -->
-                        <tr class="hover:bg-brand-light/20 transition-colors">
-                            <td class="px-5 py-6">
-                                <p class="font-black text-brand-primary text-sm">AATF Africa</p>
-                                <p class="text-[10px] text-gray-400">2024 - Date</p>
-                            </td>
-                            <td class="px-5 py-6 text-gray-600 font-medium">Provision of Specialized Video Post-Production Services</td>
-                            <td class="px-5 py-6 font-black text-brand-dark italic text-brand-primary">Ksh 700,000</td>
-                            <td class="px-5 py-6 text-gray-300 italic">Confidential</td>
-                        </tr>
-                        <!-- Hotel Buneei -->
-                        <tr class="bg-brand-light/10 hover:bg-brand-light/20 transition-colors">
-                            <td class="px-5 py-6">
-                                <p class="font-black text-brand-primary text-sm">Hotel Buneei</p>
-                                <p class="text-[10px] text-gray-400">2025</p>
-                            </td>
-                            <td class="px-5 py-6 text-gray-600 font-medium">Full Service Hybrid Content & Social Media Management</td>
-                            <td class="px-5 py-6 font-black text-brand-dark italic text-brand-primary uppercase">Ongoing</td>
-                            <td class="px-5 py-6">
-                                <a href="https://youtu.be/JxpkjsNcFIs" target="_blank" class="text-brand-primary font-bold underline">youtu.be/JxpkjsNcFIs</a>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- SECTION: DISTRIBUTION NETWORKS -->
-        <section class="mb-20 no-break">
-            <h3 class="text-sm font-black text-brand-dark uppercase tracking-[0.2em] mb-8 border-l-4 border-brand-primary pl-4">Distribution Capability</h3>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="p-5 bg-brand-dark text-white rounded-xl text-center shadow-lg">
-                    <p class="text-[10px] font-black uppercase mb-1 text-brand-accent">Social Media</p>
-                    <p class="text-[9px] opacity-80 font-medium">YouTube, FB, X, Instagram</p>
-                </div>
-                <div class="p-5 bg-brand-dark text-white rounded-xl text-center shadow-lg">
-                    <p class="text-[10px] font-black uppercase mb-1 text-brand-accent">Web & Blogs</p>
-                    <p class="text-[9px] opacity-80 font-medium">SEO Optimized Placements</p>
-                </div>
-                <div class="p-5 bg-brand-dark text-white rounded-xl text-center shadow-lg">
-                    <p class="text-[10px] font-black uppercase mb-1 text-brand-accent">Digital Ads</p>
-                    <p class="text-[9px] opacity-80 font-medium">Google & Bing Networks</p>
-                </div>
-                <div class="p-5 bg-brand-dark text-white rounded-xl text-center shadow-lg">
-                    <p class="text-[10px] font-black uppercase mb-1 text-brand-accent">Physical</p>
-                    <p class="text-[9px] opacity-80 font-medium">Events & Activations</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Page Break before Referees -->
-        <div class="page-break"></div>
-
-        <!-- SECTION: REFEREES -->
-        <section class="mt-16 no-break">
-            <h3 class="text-2xl font-black mb-12 text-brand-dark uppercase tracking-tight">Professional Referees</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                <!-- Ref 1 -->
-                <div class="border-l-4 border-brand-accent pl-6 py-2">
-                    <p class="text-xl font-black text-brand-primary">Joseph Odongo</p>
-                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Media Advisor, Oxfam Kenya</p>
-                    <p class="text-xs font-semibold">JOdongo@oxfam.org.uk | +254 725 632 410</p>
-                </div>
-                <!-- Ref 2 -->
-                <div class="border-l-4 border-brand-accent pl-6 py-2">
-                    <p class="text-xl font-black text-brand-primary">Cassie Kaddatz</p>
-                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Head of Success, FYIDocs.com</p>
-                    <p class="text-xs font-semibold">cassie.kaddatz@fyidocs.com | +61 409 633 182</p>
-                </div>
-                <!-- Ref 3 -->
-                <div class="border-l-4 border-brand-accent pl-6 py-2">
-                    <p class="text-xl font-black text-brand-primary">Charlotte Wieder</p>
-                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">PlayFutures, Lego Foundation</p>
-                    <p class="text-xs font-semibold">wieder_charlotte@hotmail.com</p>
-                </div>
-                <!-- Ref 4 -->
-                <div class="border-l-4 border-brand-accent pl-6 py-2">
-                    <p class="text-xl font-black text-brand-primary">Verenardo Meeme</p>
-                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Coordinator, AATF Africa</p>
-                    <p class="text-xs font-semibold">Meeme@aatf-africa.org | +254 110 597 670</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- FOOTER BAR -->
-        <footer class="mt-auto pt-16 border-t-2 border-brand-dark flex flex-col md:flex-row justify-between items-end gap-8">
-            <div class="text-[10px] text-gray-400">
-                <p class="font-black text-brand-dark uppercase tracking-widest mb-1">Techtube Video Studio Ltd</p>
-                <p>© 2026 Nairobi, Kenya • All Rights Reserved.</p>
-            </div>
-            <div class="text-[10px] text-right text-brand-primary font-black">
-                <p class="uppercase tracking-[0.3em] mb-1 text-gray-300">Digital Verification</p>
-                <p class="text-brand-dark">www.techtubestudio.com/verify</p>
-            </div>
-        </footer>
-
+    <!-- Screen-only intro with the PDF button -->
+    <section class="relative overflow-hidden bg-brand-dark pt-32 md:pt-36 pb-14">
+        <div class="absolute inset-0 opacity-[0.07]" style="background-image: radial-gradient(circle at 20% 20%, #8fcdb5 1px, transparent 1px); background-size: 28px 28px;"></div>
+        <div class="relative z-10 max-w-3xl mx-auto px-6 text-center">
+            <span class="inline-block text-brand-accent text-[10px] font-black uppercase tracking-[0.4em] mb-4">For tenders &amp; partners</span>
+            <h1 class="text-3xl md:text-5xl font-black text-white leading-[1.1] tracking-tight mb-4">Company <span class="text-brand-accent">Profile</span></h1>
+            <p class="text-brand-light/70 mb-8 max-w-xl mx-auto leading-relaxed">Everything an evaluator needs in one place. To keep a copy, press the button and choose <strong class="text-white">Save as PDF</strong> in the print window (Chrome or Edge work best).</p>
+            <button type="button" id="print-btn" class="inline-flex items-center gap-3 px-9 py-4 bg-brand-accent text-brand-dark font-black uppercase tracking-widest text-sm rounded-full hover:bg-white transition-all transform hover:scale-105 shadow-xl">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v2a2 2 0 002 2h14a2 2 0 002-2v-2M3 7V5a2 2 0 012-2h14a2 2 0 012 2v2"/></svg>
+                Download / Print PDF
+            </button>
+        </div>
+    </section>
     </div>
 
+    <main class="page-wrap py-10 md:py-14 px-4">
+        <article class="sheet" id="profile-sheet">
+
+            <div class="doc-band">
+                <img src="/techtube-logo.jpg" alt="Techtube Video Studio logo" onerror="this.style.display='none'">
+                <span class="doc-label">Company Profile</span>
+            </div>
+
+            <div class="doc-body">
+                <h2 class="doc-title">Techtube Video Studio Ltd</h2>
+                <p class="doc-tagline">Recurring video services, planned by AI and produced by experts.</p>
+
+                <div class="facts avoid-break">
+                    <div class="fact"><b>2013</b><span>Established</span></div>
+                    <div class="fact"><b>6</b><span>Engagements listed</span></div>
+                    <div class="fact"><b>Ksh 4.9M+</b><span>Documented contract value*</span></div>
+                    <div class="fact"><b>3</b><span>Continents served</span></div>
+                </div>
+                <p class="footnote">* Total of the contract values listed in the portfolio below. The ongoing Hotel Buneei engagement is not included.</p>
+
+                <div class="cols2 avoid-break">
+                    <div>
+                        <h3 class="doc-h2">Business Particulars</h3>
+                        <dl class="kv">
+                            <dt>Legal Status</dt><dd>Private Limited Company</dd>
+                            <dt>Reg. Number</dt><dd>PVT-PJUYP2VV</dd>
+                            <dt>Tax PIN</dt><dd>P052252154V</dd>
+                            <dt>Director</dt><dd>Cheptiony Mutai</dd>
+                        </dl>
+                    </div>
+                    <div>
+                        <h3 class="doc-h2">Contact Information</h3>
+                        <dl class="kv">
+                            <dt>Web</dt><dd><a href="https://techtubestudio.com">techtubestudio.com</a></dd>
+                            <dt>Email</dt><dd><a href="mailto:sales@techtubestudio.com">sales@techtubestudio.com</a></dd>
+                            <dt>Phone</dt><dd>+254 701 938 336<br>+254 712 828 453</dd>
+                            <dt>Office</dt><dd>Thika Road, TRM Drive, Nairobi, Kenya. 00618.</dd>
+                        </dl>
+                    </div>
+                </div>
+
+                <section class="avoid-break">
+                    <h3 class="doc-h2">The Agency</h3>
+                    <p class="doc-p">Established in 2013, Techtube Video Studio Ltd is a specialized media company merging <strong>AI video strategy</strong> with <strong>expert human execution</strong>. We help organizations scale their communication impact with precision and speed.</p>
+                    <p class="doc-p">Our model is recurring by design. One video rarely changes an organization; a steady monthly stream builds trust and visibility. We therefore work on monthly engagements, with the plan and the cost agreed up front.</p>
+                    <div class="mvv">
+                        <div><h4>Our Mission</h4><p>To simplify and automate the delivery of high-end media services through relentless innovation.</p></div>
+                        <div><h4>Our Vision</h4><p>To be the global benchmark for scalable, AI-driven digital media services, defined by quality and storytelling.</p></div>
+                        <div><h4>Our Values</h4><p>Creativity.<br>Innovation.<br>Results-driven.</p></div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3 class="doc-h2">What We Offer</h3>
+                    <div class="cards-row">
+                        <div class="card featured">
+                            <h4>Monthly AI-Hybrid Video Retainer</h4>
+                            <p>A full month of video content, planned through AI-driven strategy and produced by experienced people, for one predictable monthly fee. Plans start from US$400 a month.</p>
+                        </div>
+                    </div>
+                    <div class="cards-row">
+                        <div class="card"><h4>Video Strategy</h4><p>A custom month-by-month video roadmap with topics, outlines and a transparent quote, built with our StratBot tool.</p></div>
+                        <div class="card"><h4>Documentary &amp; Impact Production</h4><p>Documentaries, case studies and project documentation for NGOs and development organizations.</p></div>
+                    </div>
+                    <div class="cards-row">
+                        <div class="card"><h4>Tutorial &amp; Training Libraries</h4><p>Production of software and training tutorials at scale, from a single series to libraries of 1,000 or more videos.</p></div>
+                        <div class="card"><h4>Specialist Post-Production</h4><p>Editing, graphics and finishing for organizations that capture their own footage.</p></div>
+                    </div>
+                    <div class="cards-row">
+                        <div class="card"><h4>Media &amp; Communications Consultancy</h4><p>Video strategy, content planning and communications advice for organizations building a consistent media presence.</p></div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3 class="doc-h2">Project Portfolio</h3>
+                    <div class="portfolio-wrap">
+                    <table class="portfolio">
+                        <thead><tr><th>Client &amp; Period</th><th>Scope of Work</th><th>Contract Value</th><th>Digital Proof</th></tr></thead>
+                        <tbody>
+                            <tr><td class="client">FYI Docs<small>2019 - 2023</small></td><td>Video production consultancy and SaaS technical tutorials</td><td class="value">Ksh 1.8 Million</td><td><a href="https://vimeo.com/780985811">vimeo.com/780985811</a></td></tr>
+                            <tr><td class="client">OXFAM Kenya<small>2023</small></td><td>Impact documentary production and We-Care project case studies</td><td class="value">Ksh 880,000</td><td><a href="https://youtu.be/OxSVrQlermk">youtu.be/OxSVrQlermk</a></td></tr>
+                            <tr><td class="client">Howtech.tv (Greece)<small>2015</small></td><td>Scale production of 1,000 professional video tutorials</td><td class="value">Ksh 1.1 Million</td><td>Restricted link</td></tr>
+                            <tr><td class="client">Lego Foundation<small>2018 - 2019</small></td><td>Documenting the 'Learning through Play' project implementation</td><td class="value">Ksh 509,000</td><td><a href="https://youtu.be/BU0BP-WLHcs">youtu.be/BU0BP-WLHcs</a></td></tr>
+                            <tr><td class="client">AATF Africa<small>2024 - Date <span class="pill">Ongoing</span></small></td><td>Provision of specialized video post-production services</td><td class="value">Ksh 700,000</td><td>Confidential</td></tr>
+                            <tr><td class="client">Hotel Buneei<small>2025 <span class="pill">Ongoing</span></small></td><td>Full-service hybrid content and social media management</td><td class="value">Ongoing</td><td><a href="https://youtu.be/JxpkjsNcFIs">youtu.be/JxpkjsNcFIs</a></td></tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </section>
+
+                <section class="avoid-break">
+                    <h3 class="doc-h2">Distribution Capability</h3>
+                    <div class="dist">
+                        <div><b>Social Media</b><span>YouTube, Facebook, X, Instagram</span></div>
+                        <div><b>Web &amp; Blogs</b><span>SEO-optimized placements</span></div>
+                        <div><b>Digital Ads</b><span>Google &amp; Bing networks</span></div>
+                        <div><b>Physical</b><span>Events &amp; activations</span></div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3 class="doc-h2">Professional Referees</h3>
+                    <div class="refs">
+                        <div class="ref"><b>Joseph Odongo</b><em>Media Advisor, Oxfam Kenya</em><span class="ref-note"><a href="mailto:sales@techtubestudio.com?subject=Referee%20contact%20request">Email us</a> to request contact details.</span></div>
+                        <div class="ref"><b>Cassie Kaddatz</b><em>Head of Client Success, FYIDocs.com</em><span class="ref-note"><a href="mailto:sales@techtubestudio.com?subject=Referee%20contact%20request">Email us</a> to request contact details.</span></div>
+                        <div class="ref"><b>Charlotte Wieder</b><em>PlayFutures, Lego Foundation</em><span class="ref-note"><a href="mailto:sales@techtubestudio.com?subject=Referee%20contact%20request">Email us</a> to request contact details.</span></div>
+                        <div class="ref"><b>Verenardo Meeme</b><em>Coordinator, AATF Africa</em><span class="ref-note"><a href="mailto:sales@techtubestudio.com?subject=Referee%20contact%20request">Email us</a> to request contact details.</span></div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="doc-foot">
+                <span>Techtube Video Studio Ltd &middot; &copy; 2026 &middot; All Rights Reserved.</span>
+                <span>Digital verification: <a href="https://techtubestudio.com/verify">techtubestudio.com/verify</a></span>
+            </div>
+        </article>
+    </main>
+
+    <div class="no-print">
+    <!-- ================================================================
+         REUSABLE FOOTER (screen only, hidden when printing)
+    ================================================================= -->
+    <footer class="bg-brand-dark border-t border-brand-primary/20 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-10 mb-12">
+                <div class="md:col-span-2">
+                    <img class="h-10 mb-4" src="/techtube-logo.jpg" alt="Techtube Logo">
+                    <p class="text-brand-light/50 text-sm leading-relaxed max-w-sm normal-case font-normal">
+                        AI-hybrid video production studio based in Nairobi, serving brands worldwide. A month of strategy-backed video content, planned and produced for one predictable monthly rate.
+                    </p>
+                    <div class="flex gap-3 mt-6">
+                        <a href="https://www.linkedin.com/company/techtubestudio" target="_blank" class="w-9 h-9 rounded-full bg-white/5 hover:bg-brand-accent hover:text-brand-dark flex items-center justify-center text-brand-light/70 transition-all" aria-label="LinkedIn">in</a>
+                        <a href="https://www.youtube.com/@techtubevideostudio" target="_blank" class="w-9 h-9 rounded-full bg-white/5 hover:bg-brand-accent hover:text-brand-dark flex items-center justify-center text-brand-light/70 transition-all" aria-label="YouTube">&#9654;</a>
+                        <a href="https://www.instagram.com/techtubestudio/" target="_blank" class="w-9 h-9 rounded-full bg-white/5 hover:bg-brand-accent hover:text-brand-dark flex items-center justify-center text-brand-light/70 transition-all" aria-label="Instagram">&#9678;</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-brand-light text-[10px] font-black uppercase tracking-widest mb-4">Site</h4>
+                    <ul class="space-y-2.5 text-sm text-brand-light/50 normal-case font-normal">
+                        <li><a href="/index.html" class="hover:text-brand-accent transition-colors">Home</a></li>
+                        <li><a href="/portfolio.html" class="hover:text-brand-accent transition-colors">Case Studies</a></li>
+                        <li><a href="https://techtubestudio.com/blog/" class="hover:text-brand-accent transition-colors">Blog</a></li>
+                        <li><a href="/about.html" class="hover:text-brand-accent transition-colors">About</a></li>
+                        <li><a href="/contact.html" class="hover:text-brand-accent transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-brand-light text-[10px] font-black uppercase tracking-widest mb-4">Get Started</h4>
+                    <ul class="space-y-2.5 text-sm text-brand-light/50 normal-case font-normal">
+                        <li><a href="/index.html#how-it-works" class="hover:text-brand-accent transition-colors">How It Works</a></li>
+                        <li><a href="/index.html" class="hover:text-brand-accent transition-colors">Free Strategy Session</a></li>
+                        <li><a href="/privacypolicy.html" class="hover:text-brand-accent transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-6 text-center">
+                <p class="text-brand-light/40 text-[10px] normal-case font-normal">&copy; 2026 Techtube Video Studio Ltd. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- ============================================================= END REUSABLE FOOTER ============================================================= -->
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const printBtn = document.getElementById('print-btn');
+            if (printBtn) printBtn.addEventListener('click', () => window.print());
+
+            const mobileBtn = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.onclick = () => mobileMenu.classList.toggle('hidden');
+                mobileMenu.querySelectorAll('a').forEach(link => { link.onclick = () => mobileMenu.classList.add('hidden'); });
+            }
+        });
+    </script>
 </body>
 </html>
