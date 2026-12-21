@@ -296,10 +296,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               websiteLoadingSpinner = document.getElementById('website-loading-spinner');
 
         const BASE_URL = "https://techtube-backend-895534116569.us-central1.run.app";
-        const ENDPOINTS = { GENERATE: `${BASE_URL}/stratbot/generate`, CAPTURE: `${BASE_URL}/leads/capture`, SCAN: `${BASE_URL}/stratbot/scan`, INVOICE: `${BASE_URL}/send-invoice` };
+        const ENDPOINTS = {
+            GENERATE: `${BASE_URL}/stratbot/generate`, CAPTURE: `${BASE_URL}/leads/capture`,
+            SCAN: `${BASE_URL}/stratbot/scan`, INVOICE: `${BASE_URL}/send-invoice`,
+            ASK: `${BASE_URL}/stratbot/ask`, CALL: `${BASE_URL}/stratbot/call-request`
+        };
 
         const PRICE_PER_MINUTE_USD = 100, KES_RATE = 130;
         let userCurrency = 'USD', currencySymbol = '$', currentIdx = 0, userInputs = {}, skipNext = false;
+        let aiMode = false, aiHistory = [];
+        const CHIP_CLASS = "px-4 py-2 bg-gray-200 text-brand-dark hover:bg-brand-primary hover:text-white rounded-full transition-all text-sm";
+        const DEFAULT_PLACEHOLDER = chatInput.placeholder;
 
         // NOTE: "platforms" question replaced with a simpler, more relevant
         // "video format" question. Value is still sent to the backend under
@@ -321,6 +328,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         window.startChat = () => {
             currentIdx = 0; userInputs = {}; chatMessages.innerHTML = '';
+            aiMode = false; aiHistory = [];
             // No "Hello, I'm a bot" framing — straight into the first question,
             // like a quick intake form rather than a chat with an AI persona.
             setTimeout(ask, 300);
@@ -337,7 +345,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                     typingRow.classList.add('hidden');
                     q.options.forEach(opt => {
                         const btn = document.createElement('button'); btn.textContent = opt;
-                        btn.className = "px-4 py-2 bg-gray-200 text-brand-dark hover:bg-brand-primary hover:text-white rounded-full transition-all text-sm";
+                        btn.className = CHIP_CLASS;
                         btn.onclick = () => handle(opt);
                         buttonOptions.appendChild(btn);
                     });
@@ -378,7 +386,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 loadingSpinner.classList.remove('hidden'); loadingSpinner.classList.add('flex'); loadingSpinnerText.innerText = "Analyzing requirements...";
                 setTimeout(() => { loadingSpinner.classList.add('hidden'); loadingSpinner.classList.remove('flex'); currentIdx = 8; ask(); }, 2000); return;
             }
-            else if (currentIdx === 9) { if (val.includes('Yes')) currentIdx = 10; else { await finalize(); return; } }
+            // "No, I have questions." -> offer the AI assistant or a call with a strategist
+            else if (currentIdx === 9) { if (val.includes('Yes')) currentIdx = 10; else { await startHelp(); return; } }
             else if (currentIdx === 10) { await finalize(); return; }
             else currentIdx++;
             setTimeout(ask, 400);
@@ -409,7 +418,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 s.calculatedRawAmount = finalCost; userInputs.generatedStrategy = s;
                 loadingSpinner.classList.add('hidden'); loadingSpinner.classList.remove('flex'); displayStrategy(s);
                 currentIdx = 9; setTimeout(ask, 1000);
-                fetch(ENDPOINTS.INVOICE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ client_name: userInputs.userName, client_email: userInputs.userEmail, strategy_title: s.strategyTitle, video_ideas: s.videoIdeas, total_minutes: s.totalUniqueMinutes, total_amount: s.calculatedRawAmount, currency: userCurrency }) });
+                // The server emails the invoice AND returns the secure, signed payment link. We keep the
+                // promise so "Pay Now" can use that link later.
+                userInputs.invoicePromise = fetch(ENDPOINTS.INVOICE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ client_name: userInputs.userName, client_email: userInputs.userEmail, strategy_title: s.strategyTitle, video_ideas: s.videoIdeas, total_minutes: s.totalUniqueMinutes, total_amount: s.calculatedRawAmount, currency: userCurrency }) }).then(r => r.json()).catch(() => null);
                 sendToBackend(ENDPOINTS.CAPTURE, "Strategy Generated");
             } catch (e) { loadingSpinner.classList.add('hidden'); loadingSpinner.classList.remove('flex'); addBotMsg("Snag! A strategist will email you."); }
         }
@@ -418,13 +429,146 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             const ideaCount = s.videoIdeas.length;
             let ideasHtml = s.videoIdeas.slice(0, 5).map(i => `<div class="mb-3 pb-2 border-b text-[11px] leading-relaxed"><span class="font-bold text-brand-primary">${i.type} - ${i.lengthMinutes}m</span>: ${i.description}</div>`).join('');
             if (ideaCount > 5) ideasHtml += `<div class="p-2 bg-brand-light/50 rounded-lg text-[10px] text-brand-primary font-bold text-center mt-2 border border-brand-primary/20">+ ${ideaCount - 5} more custom concepts included in roadmap sent to email...</div>`;
-            addBotMsg(`<div class="bg-white border-2 border-brand-primary rounded-xl overflow-hidden shadow-lg w-full"><div class="bg-brand-dark text-white p-3 text-center text-sm font-bold uppercase">${s.strategyTitle}</div><div class="p-4"><div class="flex justify-between mb-4 text-[9px] font-black uppercase text-gray-500 bg-gray-50 p-2 rounded"><span>📦 ${ideaCount} Videos</span><span>⏱ ${s.totalUniqueMinutes} Mins</span></div>${ideasHtml}<div class="mt-4 p-3 bg-brand-light rounded-lg flex justify-between items-center border-t-2 border-brand-primary"><div><span class="block text-[9px] font-bold text-gray-500 uppercase">Monthly Retainer</span><span class="text-xl font-black text-brand-primary">${s.displayPrice}</span></div><div class="text-right text-[8px] italic text-gray-400">50% Deposit Required</div></div></div></div>`);
+            addBotMsg(`<div class="strategy-card bg-white border-2 border-brand-primary rounded-xl overflow-hidden shadow-lg w-full"><div class="bg-brand-dark text-white p-3 text-center text-sm font-bold uppercase">${s.strategyTitle}</div><div class="p-4"><div class="flex justify-between mb-4 text-[9px] font-black uppercase text-gray-500 bg-gray-50 p-2 rounded"><span>📦 ${ideaCount} Videos</span><span>⏱ ${s.totalUniqueMinutes} Mins</span></div>${ideasHtml}<div class="mt-4 p-3 bg-brand-light rounded-lg flex justify-between items-center border-t-2 border-brand-primary"><div><span class="block text-[9px] font-bold text-gray-500 uppercase">Monthly Retainer</span><span class="text-xl font-black text-brand-primary">${s.displayPrice}</span></div><div class="text-right text-[8px] italic text-gray-400">50% Deposit Required</div></div></div></div>`);
         }
 
         async function finalize() {
-            const isPay = userInputs.nextStep.includes("Pay Now");
-            addBotMsg(isPay ? "Excellent! Redirecting to secure checkout..." : "Check your inbox for details!");
-            if (isPay) setTimeout(() => { window.location.href = `/checkout.html?amount=${userInputs.generatedStrategy.calculatedRawAmount * 0.5}&email=${userInputs.userEmail}&name=${userInputs.userName}&currency=${userCurrency}`; }, 3000);
+            const isPay = (userInputs.nextStep || "").includes("Pay Now");
+            if (!isPay) { addBotMsg("Check your inbox for details!"); return; }
+            // Use the signed link the server created with the invoice. Never build the amount in the browser.
+            const inv = await userInputs.invoicePromise;
+            if (inv && inv.checkout_url) {
+                addBotMsg("Excellent! Redirecting to secure checkout...");
+                setTimeout(() => { window.location.href = inv.checkout_url; }, 1500);
+            } else {
+                addBotMsg("We've emailed your invoice with a secure payment link. Please use the link in that email to pay your deposit.");
+            }
+        }
+
+        // ───────────────────────── HELP: AI assistant or a call with a strategist ─────────────────────────
+        const escapeHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        const localISO = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const hideInputRow = () => { typingRow.classList.add('hidden'); typingRow.classList.remove('flex'); };
+        const showInputRow = () => { typingRow.classList.remove('hidden'); typingRow.classList.add('flex'); };
+
+        // items: [label, handler, echo?]  (echo defaults to true: the label appears as the user's reply)
+        function renderChips(items) {
+            hideInputRow(); buttonOptions.innerHTML = '';
+            items.forEach(([label, fn, echo]) => {
+                const btn = document.createElement('button'); btn.textContent = label; btn.className = CHIP_CLASS;
+                btn.onclick = () => { if (echo !== false) addUserMsg(escapeHtml(label)); buttonOptions.innerHTML = ''; fn(); };
+                buttonOptions.appendChild(btn);
+            });
+        }
+
+        function planContext() {
+            const s = userInputs.generatedStrategy || {};
+            return { industry: userInputs.industry, package: userInputs.videosPerWeek, format: userInputs.videoFormat,
+                     videos: (s.videoIdeas || []).length, minutes: s.totalUniqueMinutes, price: s.displayPrice, currency: userCurrency };
+        }
+
+        async function startHelp() {
+            await sayBotDelayed("No problem. How would you like to get your questions answered?");
+            renderChips([["Ask our AI assistant now", startAI], ["Book a call with a strategist", startCallBooking]]);
+        }
+
+        function leaveAI() { aiMode = false; chatInput.placeholder = DEFAULT_PLACEHOLDER; hideInputRow(); }
+
+        function showAIChips() {
+            renderChips([
+                ["Back to my plan", () => { leaveAI(); backToPlan(); }],
+                ["Book a call instead", () => { leaveAI(); startCallBooking(); }]
+            ]);
+            showInputRow(); chatInput.placeholder = 'Type your question...'; chatInput.focus();
+        }
+
+        async function startAI() {
+            aiMode = true; aiHistory = [];
+            await sayBotDelayed("Happy to help. Ask me anything about our plans, pricing, process or your strategy. When you're ready, tap “Back to my plan”.", 450);
+            showAIChips();
+        }
+
+        async function askAI(q) {
+            addUserMsg(escapeHtml(q));
+            chatSendButton.disabled = true; chatInput.disabled = true;
+            showTyping();
+            try {
+                const res = await fetch(ENDPOINTS.ASK, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: q, history: aiHistory.slice(-6), context: planContext() }) });
+                const d = await res.json().catch(() => null);
+                hideTyping();
+                if (!res.ok || !d || !d.reply) throw new Error('ask failed');
+                addBotMsg(escapeHtml(d.reply).replace(/\n/g, '<br>'));
+                aiHistory.push({ role: 'user', text: q }, { role: 'assistant', text: d.reply });
+            } catch (e) {
+                hideTyping();
+                addBotMsg("Sorry, I couldn't answer that just now. You can try again, or book a call and a strategist will reply personally.");
+            } finally {
+                chatSendButton.disabled = false; chatInput.disabled = false; chatInput.focus();
+            }
+        }
+
+        async function backToPlan() {
+            await sayBotDelayed("Here's your plan again.");
+            displayStrategy(userInputs.generatedStrategy);
+            await sayBotDelayed("Would you like to proceed with this plan?", 700);
+            showProceedChoices();
+        }
+
+        function showProceedChoices() {
+            currentIdx = 9;   // "Yes" continues to the secure payment step exactly as before
+            renderChips([
+                ["Yes, I'm ready!", () => handle("Yes, I'm ready!"), false],
+                ["Book a strategy call", startCallBooking],
+                ["I have more questions", startHelp]
+            ]);
+        }
+
+        async function startCallBooking() {
+            await sayBotDelayed("Tell us your question and pick a date for a strategy call. A strategist will reply to confirm the time.");
+            showCallForm();
+        }
+
+        function showCallForm() {
+            hideInputRow();
+            const today = localISO(new Date());
+            buttonOptions.innerHTML = `<div class="flex flex-col gap-2 w-full">
+                <textarea id="cq" rows="3" maxlength="1500" placeholder="Your question(s)" class="p-3 border rounded-lg text-sm"></textarea>
+                <label for="cd" class="text-[10px] font-black uppercase tracking-widest text-brand-primary mt-1">Preferred date for the call</label>
+                <input type="date" id="cd" min="${today}" class="p-3 border rounded-lg text-sm">
+                <select id="ct" class="p-3 border rounded-lg text-sm">
+                    <option value="Any time">Any time of day</option><option value="Morning">Morning</option>
+                    <option value="Afternoon">Afternoon</option><option value="Evening">Evening</option>
+                </select>
+                <p class="text-[10px] text-gray-500">Times are Nairobi time (EAT). We'll email you to confirm.</p>
+                <p id="call-hint" class="hidden text-xs text-red-600"></p>
+                <button id="cs" class="bg-brand-primary text-white font-bold py-3 rounded-lg uppercase text-[10px] tracking-widest">Send &amp; Request Call</button>
+            </div>`;
+            document.getElementById('cs').onclick = submitCallRequest;
+        }
+
+        async function submitCallRequest() {
+            const q = document.getElementById('cq').value.trim(), d = document.getElementById('cd').value, t = document.getElementById('ct').value;
+            const hint = document.getElementById('call-hint'), btn = document.getElementById('cs');
+            const showHint = m => { hint.textContent = m; hint.classList.remove('hidden'); };
+            if (q.length < 5) { showHint("Please type your question first."); return; }
+            if (!d) { showHint("Please choose a date for the call."); return; }
+            if (d < localISO(new Date())) { showHint("Please choose today or a later date."); return; }
+            btn.disabled = true; btn.textContent = 'Sending...';
+            const s = userInputs.generatedStrategy || {};
+            try {
+                const res = await fetch(ENDPOINTS.CALL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: userInputs.userName, email: userInputs.userEmail, question: q, preferred_date: d, preferred_time: t,
+                        plan_summary: [s.strategyTitle, (s.videoIdeas || []).length + ' videos', s.totalUniqueMinutes + ' min', s.displayPrice].join(' | '), hp: '' }) });
+                if (!res.ok) throw new Error('send failed');
+                buttonOptions.innerHTML = '';
+                addUserMsg(escapeHtml(q).replace(/\n/g, '<br>'));
+                await sayBotDelayed(`Thank you! Your request is in. A strategist will email <strong>${escapeHtml(userInputs.userEmail)}</strong> to confirm your call. In the meantime, you can review your plan.`, 500);
+                renderChips([["Back to my plan", backToPlan]]);
+            } catch (e) {
+                btn.disabled = false; btn.textContent = 'Send & Request Call';
+                showHint("Couldn't send that just now. Please try again, or email sales@techtubestudio.com.");
+            }
         }
 
         function showLeadForm(txt) {
@@ -464,7 +608,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             b.innerHTML=c; d.appendChild(b); chatMessages.appendChild(d); chatMessages.scrollTop = chatMessages.scrollHeight;
         }
 
-        const submit = () => { const m = chatInput.value.trim(); if(m){ chatInput.value=''; handle(m); } };
+        const submit = () => {
+            const m = chatInput.value.trim();
+            if (!m) return;
+            chatInput.value = '';
+            if (aiMode) askAI(m); else handle(m);
+        };
         chatSendButton.onclick = submit;
         chatInput.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); submit(); } };
 
